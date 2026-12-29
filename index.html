@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nail Studio — маникюрный салон: маникюр, педикюр, дизайн, наращивание</title>
+<meta name="claude:search" content="Одностраничный сайт маникюрного салона Nail Studio: hero, преимущества, карточки услуг с ценами, галерея работ, слайдер отзывов, форма записи с отправкой в Telegram, контакты и карта. Нежно-розовый, золотой и бордовый стиль с glassmorphism, параллаксом и анимациями. Лендинг beauty-салона, nail bar.">
+<meta name="description" content="Nail Studio — салон красоты: маникюр, педикюр, nail-дизайн и наращивание ногтей. Стерильность, премиальные материалы, онлайн-запись за минуту.">
+<meta name="keywords" content="маникюр, педикюр, наращивание ногтей, дизайн ногтей, маникюрный салон, nail studio">
+<meta name="theme-color" content="#FFB6C1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nail Studio — маникюр, который хочется показать">
+<meta property="og:description" content="Маникюр, педикюр, дизайн и наращивание. Запишитесь онлайн за минуту.">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:image" content="https://example.com/og-cover.jpg">
+<meta property="og:url" content="https://example.com/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23FFB6C1'/%3E%3Cstop offset='1' stop-color='%238B0000'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 12c7 9 11 15 11 22a11 11 0 0 1-22 0c0-7 4-13 11-22z' fill='%23fff'/%3E%3Ccircle cx='46' cy='16' r='3' fill='%23D4AF37'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+<style>
+/* ===== Tokens ===== */
+:root{
+  --pink:#FFB6C1; --pink-d:#f48fa3; --powder:#F8E4E6; --powder-2:#FDF3F4; --white:#fff;
+  --gold:#D4AF37; --gold-l:#ecd582; --wine:#8B0000; --ink:#3a1f25; --muted:#7c5d64;
+  --glass:rgba(255,255,255,.55); --glass-b:rgba(255,255,255,.75);
+  --shadow:0 10px 30px rgba(139,0,0,.10); --shadow-l:0 24px 60px rgba(139,0,0,.18);
+  --r:22px; --ease:cubic-bezier(.22,.8,.3,1);
+  --serif:'Playfair Display',Georgia,serif; --sans:'Montserrat',system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--ink);background:var(--powder-2);line-height:1.65;overflow-x:hidden;font-size:15px}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;font-weight:600}
+.container{width:min(1160px,100% - 40px);margin-inline:auto}
+section{position:relative;padding:72px 0;overflow:hidden}
+.eyebrow{display:inline-block;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:12px}
+.title{font-size:clamp(30px,6vw,48px);color:var(--wine);margin-bottom:14px}
+.lead{color:var(--muted);max-width:560px}
+.head{text-align:center;margin-bottom:44px}
+.head .lead{margin-inline:auto}
+.grad-text{background:linear-gradient(120deg,var(--wine),var(--pink-d) 55%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ===== Buttons ===== */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 30px;border:0;border-radius:999px;cursor:pointer;font-weight:600;letter-spacing:.04em;font-size:14px;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s var(--ease);isolation:isolate}
+.btn-primary{background:linear-gradient(120deg,var(--wine),#b3263a 60%,var(--pink-d));color:#fff;box-shadow:0 10px 26px rgba(139,0,0,.3)}
+.btn-primary::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s var(--ease);z-index:-1}
+.btn:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(139,0,0,.38)}
+.btn:hover::before{transform:translateX(120%)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn-ghost{background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--wine)}
+.btn-ghost:hover{background:#fff}
+.pulse{animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 10px 26px rgba(139,0,0,.3),0 0 0 0 rgba(212,175,55,.55)}70%{box-shadow:0 10px 26px rgba(139,0,0,.3),0 0 0 18px rgba(212,175,55,0)}100%{box-shadow:0 10px 26px rgba(139,0,0,.3),0 0 0 0 rgba(212,175,55,0)}}
+
+/* ===== Preloader ===== */
+#preloader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:linear-gradient(160deg,var(--powder-2),var(--pink));transition:opacity .7s,visibility .7s}
+#preloader.done{opacity:0;visibility:hidden}
+.pl{text-align:center}
+.pl svg{width:84px;height:84px;margin:0 auto 14px;animation:drop 1.4s var(--ease) infinite}
+.pl b{font-family:var(--serif);font-size:26px;color:var(--wine);letter-spacing:.08em;display:block}
+.pl i{display:block;width:150px;height:3px;border-radius:3px;background:rgba(139,0,0,.12);margin:14px auto 0;overflow:hidden}
+.pl i::after{content:"";display:block;height:100%;width:40%;background:linear-gradient(90deg,var(--gold),var(--wine));animation:bar 1.2s infinite ease-in-out}
+@keyframes drop{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-10px) scale(1.06)}}
+@keyframes bar{0%{transform:translateX(-100%)}100%{transform:translateX(350%)}}
+
+/* ===== Header ===== */
+.header{position:fixed;top:0;left:0;right:0;z-index:100;padding:10px 0;transition:background .4s,box-shadow .4s,padding .4s}
+.header.scrolled{background:var(--glass);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 4px 24px rgba(139,0,0,.08);padding:4px 0}
+.nav{display:flex;align-items:center;justify-content:space-between;min-height:52px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:22px;font-weight:700;color:var(--wine);z-index:120}
+.logo svg{width:30px;height:30px}
+.logo span{color:var(--gold)}
+.menu{position:fixed;inset:0;z-index:110;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:rgba(253,243,244,.92);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);clip-path:circle(0 at calc(100% - 40px) 36px);transition:clip-path .7s var(--ease);visibility:hidden}
+.menu.open{clip-path:circle(150% at calc(100% - 40px) 36px);visibility:visible}
+.menu a{font-family:var(--serif);font-size:28px;color:var(--wine);padding:8px 16px;min-height:44px;position:relative}
+.menu a::after{content:"";position:absolute;left:16px;right:16px;bottom:4px;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.menu a:hover::after{transform:scaleX(1)}
+.menu .btn{margin-top:14px;font-family:var(--sans);font-size:14px;color:#fff;padding:0 30px}
+.menu .btn::after{display:none}
+.burger{position:relative;z-index:120;width:48px;height:48px;border:0;background:var(--glass);backdrop-filter:blur(8px);border-radius:50%;cursor:pointer;display:grid;place-items:center;box-shadow:var(--shadow)}
+.burger span{position:absolute;left:14px;width:20px;height:2px;border-radius:2px;background:var(--wine);transition:transform .45s var(--ease),opacity .3s,top .45s var(--ease)}
+.burger span:nth-child(1){top:17px}.burger span:nth-child(2){top:23px}.burger span:nth-child(3){top:29px}
+.burger.open span:nth-child(1){top:23px;transform:rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0;transform:translateX(-10px)}
+.burger.open span:nth-child(3){top:23px;transform:rotate(-45deg)}
+
+/* ===== Hero ===== */
+.hero{min-height:100svh;display:flex;align-items:center;padding:110px 0 70px;background:radial-gradient(circle at 80% 15%,rgba(255,182,193,.65),transparent 50%),radial-gradient(circle at 10% 85%,rgba(212,175,55,.18),transparent 45%),linear-gradient(170deg,#fff,var(--powder))}
+.hero .container{position:relative;z-index:3;display:grid;gap:40px;align-items:center}
+.hero h1{font-size:clamp(40px,11vw,84px);color:var(--wine);margin:6px 0 18px}
+.hero h1 em{font-style:italic;font-weight:500}
+.hero p{max-width:480px;color:var(--muted);font-size:16px;margin-bottom:30px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:14px}
+.hero-art{position:relative;height:340px;display:grid;place-items:center}
+.blob{position:absolute;width:min(300px,80vw);aspect-ratio:1;border-radius:42% 58% 55% 45%/50% 45% 55% 50%;background:linear-gradient(140deg,var(--pink),#ffd9df 50%,var(--gold-l));box-shadow:var(--shadow-l);animation:morph 10s ease-in-out infinite}
+@keyframes morph{0%,100%{border-radius:42% 58% 55% 45%/50% 45% 55% 50%}50%{border-radius:58% 42% 40% 60%/45% 58% 42% 55%}}
+.hand{position:relative;z-index:2;width:min(250px,64vw);filter:drop-shadow(0 20px 28px rgba(139,0,0,.25));animation:bob 6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
+.glass-chip{position:absolute;z-index:4;padding:10px 16px;border-radius:16px;background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:var(--shadow);font-size:12px;font-weight:600;color:var(--wine);display:flex;align-items:center;gap:8px;animation:bob 5s ease-in-out infinite}
+.glass-chip.c1{left:0;top:14%}.glass-chip.c2{right:0;bottom:12%;animation-delay:-2s}
+.glass-chip svg{width:18px;height:18px;color:var(--gold)}
+.scroll-hint{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);z-index:3;width:24px;height:40px;border:2px solid rgba(139,0,0,.35);border-radius:14px;display:none}
+.scroll-hint::after{content:"";position:absolute;top:7px;left:50%;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--wine);animation:wheel 1.8s infinite}
+@keyframes wheel{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(14px)}}
+
+/* ===== Floating decor ===== */
+.decor{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.decor .p{position:absolute;will-change:transform}
+.sparkle{color:var(--gold);animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(45deg)}}
+.petal{animation:fall linear infinite;top:-40px}
+@keyframes fall{0%{transform:translate3d(0,-40px,0) rotate(0)}50%{transform:translate3d(40px,50vh,0) rotate(180deg)}100%{transform:translate3d(-20px,110vh,0) rotate(360deg)}}
+.float-y{animation:floaty 7s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-22px)}}
+
+/* ===== Reveal ===== */
+.rv{opacity:0;transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.rv.up{transform:translateY(40px)}.rv.left{transform:translateX(-50px)}.rv.right{transform:translateX(50px)}.rv.zoom{transform:scale(.9)}
+.rv.in{opacity:1;transform:none}
+
+/* ===== About ===== */
+.about{background:linear-gradient(180deg,var(--powder-2),#fff)}
+.features{display:grid;gap:18px}
+.feat{padding:28px 24px;border-radius:var(--r);background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:var(--shadow);transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.feat:hover{transform:translateY(-8px);box-shadow:var(--shadow-l)}
+.ico{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;margin-bottom:16px;background:linear-gradient(140deg,var(--pink),#ffe3e8);color:var(--wine);transition:transform .5s var(--ease)}
+.ico svg{width:28px;height:28px}
+.feat:hover .ico{transform:rotate(-8deg) scale(1.1)}
+.feat h3{font-size:20px;margin-bottom:6px;color:var(--wine)}
+.feat p{font-size:14px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:44px}
+.stat{text-align:center;padding:26px 12px;border-radius:var(--r);background:linear-gradient(150deg,var(--wine),#a8132a);color:#fff;box-shadow:var(--shadow-l);position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;right:-40px;top:-40px;background:radial-gradient(circle,rgba(212,175,55,.45),transparent 70%);animation:pulse2 3s infinite}
+@keyframes pulse2{50%{transform:scale(1.4);opacity:.5}}
+.stat b{display:block;font-family:var(--serif);font-size:clamp(32px,8vw,46px);color:var(--gold-l)}
+.stat span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.9}
+
+/* ===== Services ===== */
+.services{background:linear-gradient(180deg,#fff,var(--powder))}
+.cards{display:grid;gap:20px}
+.card{position:relative;padding:32px 26px 28px;border-radius:var(--r);background:#fff;box-shadow:var(--shadow);overflow:hidden;transition:transform .45s var(--ease),box-shadow .45s var(--ease);border:1px solid rgba(255,182,193,.35)}
+.card::before{content:"";position:absolute;inset:0;background:linear-gradient(140deg,rgba(255,182,193,.35),rgba(212,175,55,.18));opacity:0;transition:opacity .45s}
+.card:hover{transform:translateY(-10px) scale(1.015);box-shadow:var(--shadow-l)}
+.card:hover::before{opacity:1}
+.card>*{position:relative}
+.card .ico{background:linear-gradient(140deg,var(--wine),#b3263a);color:#fff}
+.card h3{font-size:24px;color:var(--wine);margin-bottom:8px}
+.card p{font-size:14px;color:var(--muted);margin-bottom:16px}
+.card ul{list-style:none;margin-bottom:20px}
+.card li{display:flex;gap:10px;font-size:13px;padding:5px 0;border-bottom:1px dashed rgba(139,0,0,.12)}
+.card li::before{content:"✦";color:var(--gold)}
+.price{display:flex;align-items:baseline;justify-content:space-between}
+.price b{font-family:var(--serif);font-size:30px;color:var(--wine)}
+.price small{font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.card .more{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600;font-size:13px;color:var(--wine);margin-top:6px}
+.card .more svg{width:16px;height:16px;transition:transform .35s var(--ease)}
+.card:hover .more svg{transform:translateX(6px)}
+.badge{position:absolute!important;top:16px;right:16px;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:5px 11px;border-radius:99px;background:var(--gold);color:#fff}
+
+/* ===== Gallery ===== */
+.gallery{background:var(--powder)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.work{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;cursor:pointer;box-shadow:var(--shadow)}
+.work .art{position:absolute;inset:0;transition:transform .8s var(--ease)}
+.work:hover .art{transform:scale(1.12) rotate(1.5deg)}
+.work .cap{position:absolute;inset:auto 0 0 0;padding:34px 14px 14px;background:linear-gradient(0deg,rgba(139,0,0,.82),transparent);color:#fff;transform:translateY(100%);transition:transform .5s var(--ease)}
+.work:hover .cap,.work:focus-visible .cap{transform:none}
+.cap b{font-family:var(--serif);font-size:17px;display:block}
+.cap span{font-size:12px;opacity:.85}
+.work .art svg{width:100%;height:100%}
+.tag-note{text-align:center;font-size:12px;color:var(--muted);margin-top:18px}
+
+/* ===== Reviews ===== */
+.reviews{background:linear-gradient(180deg,var(--powder),#fff)}
+.slider{position:relative}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:10px 4px 26px;-webkit-overflow-scrolling:touch}
+.track::-webkit-scrollbar{display:none}
+.review{flex:0 0 100%;min-width:0;scroll-snap-align:center;padding:34px 26px;border-radius:var(--r);background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:var(--shadow);position:relative}
+.review::before{content:"“";position:absolute;top:-6px;right:22px;font-family:var(--serif);font-size:110px;line-height:1;color:var(--pink);opacity:.7}
+.stars{display:flex;gap:3px;color:var(--gold);margin-bottom:14px}
+.stars svg{width:18px;height:18px}
+.review p{font-size:15px;margin-bottom:22px;font-style:italic}
+.who{display:flex;align-items:center;gap:12px}
+.ava{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-weight:700;color:#fff;background:linear-gradient(140deg,var(--wine),var(--pink-d))}
+.who b{display:block;font-size:14px}.who span{font-size:12px;color:var(--muted)}
+.sl-ctrl{display:flex;align-items:center;justify-content:center;gap:16px}
+.arrow{width:48px;height:48px;border-radius:50%;border:1px solid var(--pink);background:#fff;color:var(--wine);cursor:pointer;display:grid;place-items:center;transition:.3s var(--ease);box-shadow:var(--shadow)}
+.arrow:hover{background:var(--wine);color:#fff;transform:scale(1.08)}
+.arrow svg{width:20px;height:20px}
+.dots{display:flex;gap:4px}
+.dot{width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.dot::after{content:"";width:9px;height:9px;border-radius:99px;background:var(--pink);transition:.4s var(--ease)}
+.dot.on::after{width:28px;background:var(--wine)}
+
+/* ===== Booking ===== */
+.booking{background:linear-gradient(150deg,var(--wine) 0%,#a8132a 55%,#c2455a 100%);color:#fff}
+.booking .title{color:#fff}.booking .lead{color:rgba(255,255,255,.85)}.booking .eyebrow{color:var(--gold-l)}
+.book-wrap{position:relative;z-index:3;display:grid;gap:34px;align-items:center}
+.perks{list-style:none;margin-top:22px;display:grid;gap:12px}
+.perks li{display:flex;gap:12px;align-items:center;font-size:14px}
+.perks svg{width:22px;height:22px;color:var(--gold-l);flex:none}
+.form{padding:28px 22px;border-radius:28px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);box-shadow:0 30px 70px rgba(0,0,0,.25)}
+.form h3{font-size:26px;margin-bottom:18px}
+.field{position:relative;margin-bottom:16px}
+.field label{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;color:rgba(255,255,255,.9)}
+.field input,.field select,.field textarea{width:100%;min-height:48px;padding:12px 16px;border-radius:14px;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.92);color:var(--ink);outline:none;transition:border-color .3s,box-shadow .3s;font-size:16px}
+.field textarea{min-height:96px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(212,175,55,.3)}
+.field.err input,.field.err select{border-color:#ffb3b3;box-shadow:0 0 0 4px rgba(255,80,80,.25)}
+.field .msg{display:none;font-size:12px;color:#ffd0d0;margin-top:5px}
+.field.err .msg{display:block;animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.row2{display:grid;gap:0 14px}
+.form .btn{width:100%;background:linear-gradient(120deg,var(--gold),#e8c95a);color:var(--wine);box-shadow:0 10px 26px rgba(0,0,0,.25);margin-top:6px}
+.form .btn:disabled{cursor:progress;opacity:.85}
+.spinner{display:none;width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(139,0,0,.3);border-top-color:var(--wine);animation:spin .8s linear infinite}
+.btn.loading .spinner{display:block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.agree{font-size:11px;opacity:.75;margin-top:12px;text-align:center}
+
+/* ===== Contacts ===== */
+.contacts{background:#fff}
+.contact-wrap{display:grid;gap:24px}
+.cinfo{display:grid;gap:14px}
+.citem{display:flex;gap:16px;align-items:flex-start;padding:18px;border-radius:18px;background:var(--powder-2);border:1px solid rgba(255,182,193,.4);transition:.35s var(--ease);min-height:44px}
+.citem:hover{transform:translateX(6px);box-shadow:var(--shadow)}
+.citem .ico{width:46px;height:46px;margin:0;border-radius:14px;flex:none}
+.citem .ico svg{width:22px;height:22px}
+.citem b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.citem span{font-size:15px}
+.map{position:relative;min-height:320px;border-radius:var(--r);overflow:hidden;background:#f6e3e6;box-shadow:var(--shadow-l)}
+.map svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;left:50%;top:46%;transform:translate(-50%,-100%);z-index:2;width:48px;animation:pinbob 2s ease-in-out infinite}
+.pin-ring{position:absolute;left:50%;top:46%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:rgba(139,0,0,.4);animation:ring 2s infinite;z-index:1}
+@keyframes pinbob{50%{transform:translate(-50%,-112%)}}
+@keyframes ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(5);opacity:0}}
+.map-card{position:absolute;left:14px;right:14px;bottom:14px;z-index:3;padding:14px 16px;border-radius:16px;background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px}
+.map-card .btn{min-height:44px;padding:0 20px;font-size:12px}
+
+/* ===== Footer ===== */
+footer{background:#2b0f14;color:rgba(255,255,255,.75);padding:56px 0 24px;position:relative;overflow:hidden}
+footer::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.foot{display:grid;gap:30px}
+footer .logo{color:#fff;margin-bottom:12px}
+footer h4{font-family:var(--serif);color:var(--gold-l);font-size:18px;margin-bottom:12px}
+footer ul{list-style:none}
+footer li a{display:inline-block;padding:6px 0;min-height:32px;transition:.3s}
+footer li a:hover{color:var(--pink);transform:translateX(4px)}
+.soc{display:flex;gap:12px;margin-top:6px}
+.soc a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.25);transition:.35s var(--ease)}
+.soc a:hover{background:var(--gold);border-color:var(--gold);color:var(--wine);transform:translateY(-4px) rotate(8deg)}
+.soc svg{width:20px;height:20px}
+.copy{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;text-align:center}
+.totop{position:fixed;right:16px;bottom:16px;z-index:90;width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;background:var(--wine);color:#fff;display:grid;place-items:center;box-shadow:var(--shadow-l);opacity:0;transform:translateY(20px);pointer-events:none;transition:.4s var(--ease)}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop svg{width:20px;height:20px}
+
+/* ===== Toast ===== */
+.toasts{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:10000;display:grid;gap:10px;width:min(92vw,400px)}
+.toast{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.95);backdrop-filter:blur(14px);box-shadow:var(--shadow-l);border-left:5px solid var(--gold);color:var(--ink);font-size:14px;animation:tin .6s var(--ease) both}
+.toast.error{border-left-color:#d6334a}
+.toast svg{width:24px;height:24px;flex:none;color:var(--gold)}
+.toast.error svg{color:#d6334a}
+.toast.out{animation:tout .4s forwards}
+@keyframes tin{from{opacity:0;transform:translateY(-30px) scale(.9)}}
+@keyframes tout{to{opacity:0;transform:translateY(-20px)}}
+
+/* ===== Breakpoints (mobile-first) ===== */
+@media (min-width:480px){ /* ~ large phones */
+  .row2{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:repeat(4,1fr)}
+}
+@media (min-width:768px){
+  section{padding:96px 0}
+  .features,.cards{grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:repeat(3,1fr);gap:16px}
+  .work.big{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+  .review{flex-basis:calc(50% - 9px)}
+  .hero .container{grid-template-columns:1.1fr .9fr}
+  .hero-art{height:460px}
+  .scroll-hint{display:block}
+  .foot{grid-template-columns:1.4fr 1fr 1fr}
+  .contact-wrap{grid-template-columns:1fr 1.2fr}
+  .form{padding:38px}
+}
+@media (min-width:1024px){
+  .burger{display:none}
+  .menu{position:static;inset:auto;flex-direction:row;gap:2px;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;clip-path:none;visibility:visible}
+  .menu a{font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:0 14px;display:inline-flex;align-items:center}
+  .menu a::after{left:14px;right:14px;bottom:8px}
+  .menu .btn{margin:0 0 0 12px;min-height:44px;padding:0 24px;font-size:12px}
+  .features{grid-template-columns:repeat(4,1fr)}
+  .cards{grid-template-columns:repeat(4,1fr)}
+  .review{flex-basis:calc(33.333% - 12px)}
+  .book-wrap{grid-template-columns:.9fr 1.1fr;gap:64px}
+  .foot{grid-template-columns:1.6fr 1fr 1fr 1fr}
+}
+@media (min-width:1440px){
+  html{font-size:17px}
+  .container{width:min(1280px,100% - 80px)}
+  .hero h1{font-size:96px}
+}
+@media (max-width:359px){
+  .container{width:calc(100% - 28px)}
+  .btn{padding:0 20px;font-size:13px}
+  .glass-chip{font-size:11px;padding:8px 10px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- SVG sprite: собственные иконки -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB6C1"/><stop offset="1" stop-color="#8B0000"/></linearGradient>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c3.5 4.6 6 8 6 11.5a6 6 0 0 1-12 0C6 10 8.5 6.6 12 2z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2 2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.2 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 3 4 6v6c0 4.5 3.2 8 8 9 4.8-1 8-4.5 8-9V6l-8-3z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-gem" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="m6 3h12l4 6-10 12L2 9l4-6zM2 9h20M9 3l3 6 3-6m-3 6v12"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.800-8 11-8 11z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-brush" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20 3 10 13m-1.500 1.500c-2.500 0-4 1.600-4 3.500 0 1.200-.8 2-1.500 2.500 3 1 8 .5 8-3.500m-2.500-2.500 2.500 2.500M20 3l1 1-8 9-2-2z"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8 13V5a1.500 1.500 0 0 1 3 0v6m0-7a1.500 1.500 0 0 1 3 0v7m0-5a1.500 1.500 0 0 1 3 0v8c0 4-2.500 7-6.500 7S5 19 4 16l-1.500-3a1.500 1.500 0 0 1 2.500-1.500L8 14"/></symbol>
+    <symbol id="i-foot" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 3c3 0 4 2 4 5 0 2.500-1 4-1 6.500S13 20 16 21H8c-2-1-3-3-3-6 0-4 1-6 1-9 0-2 1.500-3 3-3z"/><circle cx="16" cy="6" r="1.100" fill="currentColor"/><circle cx="18.500" cy="8.500" r="1" fill="currentColor"/><circle cx="19.500" cy="12" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-art" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3a9 9 0 1 0 0 18c1.500 0 2-1 1.500-2s-.5-2 1-2H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><circle cx="7.500" cy="11" r="1.200" fill="currentColor"/><circle cx="11" cy="7" r="1.200" fill="currentColor"/><circle cx="16" cy="8" r="1.200" fill="currentColor"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1c.8 5.500 2.500 8.200 7 9-4.500.8-6.200 3.500-7 9-.8-5.500-2.500-8.200-7-9 4.500-.8 6.200-3.500 7-9z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 21s7-6.200 7-12a7 7 0 0 0-14 0c0 5.800 7 12 7 12z"/><circle cx="12" cy="9" r="2.500" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2C10 21 3 14 3 5a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m5 15 7-7 7 7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".18"/><path fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" d="m7.500 12.500 3 3 6-7"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".18"/><path fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" d="M12 7v6m0 3.500v.1"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.500" fill="none" stroke="currentColor" stroke-width="1.800"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.800"/><circle cx="17.200" cy="6.800" r="1.200" fill="currentColor"/></symbol>
+    <symbol id="i-tg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round" d="M21 4 3 11l5.500 2L10 19l3-3.500L17.500 19 21 4zM8.500 13 17 7.500"/></symbol>
+    <symbol id="i-vk" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" d="M3 7c.3 6 3.500 10 9 10v-4c2 .3 3 1.800 4 4h3.500c-1-3-2.500-4.300-3.500-5 1-.7 2.800-2.300 3.500-5H16c-.6 2-2 3.300-4 3.500V7H9v4.500C7 10.500 5.500 9 5 7H3z"/></symbol>
+  </defs>
+</svg>
+
+<!-- Preloader -->
+<div id="preloader" aria-hidden="true">
+  <div class="pl">
+    <svg viewBox="0 0 64 64"><path d="M32 6c9 11 14 19 14 28a14 14 0 0 1-28 0C18 25 23 17 32 6z" fill="url(#gd)"/><path d="M25 36a7 7 0 0 0 5 7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></svg>
+    <b>Nail Studio</b><i></i>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<!-- Header -->
+<header class="header" id="header">
+  <div class="container nav">
+    <a href="#home" class="logo" aria-label="Nail Studio — на главную">
+      <svg viewBox="0 0 64 64"><path d="M32 6c9 11 14 19 14 28a14 14 0 0 1-28 0C18 25 23 17 32 6z" fill="url(#gd)"/></svg>
+      Nail <span>Studio</span>
+    </a>
+    <nav class="menu" id="menu" aria-label="Главное меню">
+      <a href="#about">О салоне</a>
+      <a href="#services">Услуги</a>
+      <a href="#gallery">Работы</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+      <a href="#booking" class="btn btn-primary">Записаться</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<!-- 1. Hero -->
+<section class="hero" id="home">
+  <div class="decor" id="heroDecor"></div>
+  <div class="container">
+    <div>
+      <span class="eyebrow rv up">Салон красоты · Екатеринбург</span>
+      <h1 class="rv up" style="--d:.1s">Ногти, как <em class="grad-text">искусство</em></h1>
+      <p class="rv up" style="--d:.2s">Элегантный маникюр, безупречный дизайн и забота о ваших руках. Премиальные материалы, стерильные инструменты и мастера, влюблённые в своё дело.</p>
+      <div class="hero-btns rv up" style="--d:.3s">
+        <a href="#booking" class="btn btn-primary pulse">Записаться <svg width="18" height="18"><use href="#i-arrow"/></svg></a>
+        <a href="#services" class="btn btn-ghost">Наши услуги</a>
+      </div>
+    </div>
+    <div class="hero-art rv zoom" style="--d:.25s" data-parallax="0.08">
+      <div class="blob"></div>
+      <svg class="hand" viewBox="0 0 240 300" aria-label="Иллюстрация: рука с ухоженными ногтями" role="img">
+        <defs>
+          <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6dc"/><stop offset="1" stop-color="#f7c9bd"/></linearGradient>
+          <linearGradient id="nl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B0000"/><stop offset="1" stop-color="#d94a63"/></linearGradient>
+        </defs>
+        <path d="M52 296c-6-40-4-72-20-98-8-14 4-26 16-16l20 22V70c0-14 22-14 22 0v72V40c0-15 23-15 23 0v102V54c0-15 23-15 23 0v96V84c0-14 22-14 22 0v100c0 38-6 66-10 112z" fill="url(#skin)" stroke="#eab3a6" stroke-width="2"/>
+        <g stroke="#fff" stroke-width="1.500">
+          <rect x="94" y="26" width="19" height="30" rx="9.500" fill="url(#nl)"/>
+          <rect x="140" y="40" width="19" height="30" rx="9.500" fill="#FFB6C1"/>
+          <rect x="52" y="56" width="19" height="30" rx="9.500" fill="#D4AF37"/>
+          <rect x="186" y="70" width="19" height="30" rx="9.500" fill="url(#nl)"/>
+          <rect x="116.500" y="40" width="19" height="30" rx="9.500" fill="#fff0f2" stroke="#f0c0c8"/>
+        </g>
+        <g fill="#fff" opacity=".7"><ellipse cx="99" cy="36" rx="2.200" ry="6"/><ellipse cx="145" cy="50" rx="2.200" ry="6"/><ellipse cx="57" cy="66" rx="2.200" ry="6"/><ellipse cx="191" cy="80" rx="2.200" ry="6"/></g>
+      </svg>
+      <div class="glass-chip c1"><svg width="18" height="18"><use href="#i-star"/></svg> 4.9 · 1200+ отзывов</div>
+      <div class="glass-chip c2"><svg width="18" height="18"><use href="#i-sparkle"/></svg> Гель-лак до 4 недель</div>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"></div>
+</section>
+
+<!-- 2. About -->
+<section class="about" id="about">
+  <div class="decor" data-decor="sparkles"></div>
+  <div class="container" style="position:relative;z-index:2">
+    <div class="head">
+      <span class="eyebrow rv up">О салоне</span>
+      <h2 class="title rv up" style="--d:.08s">Красота в каждой детали</h2>
+      <p class="lead rv up" style="--d:.16s">Мы создали пространство, где можно выдохнуть, пока мастер превращает ваши ногти в маленький шедевр.</p>
+    </div>
+    <div class="features">
+      <article class="feat rv up" style="--d:0s"><div class="ico"><svg><use href="#i-shield"/></svg></div><h3>Стерильность</h3><p>Крафт-пакеты, сухожар и одноразовые файлы — открываем при вас.</p></article>
+      <article class="feat rv up" style="--d:.1s"><div class="ico"><svg><use href="#i-gem"/></svg></div><h3>Премиум-материалы</h3><p>Работаем на профессиональных гель-лаках с гипоаллергенной базой.</p></article>
+      <article class="feat rv up" style="--d:.2s"><div class="ico"><svg><use href="#i-brush"/></svg></div><h3>Авторский дизайн</h3><p>От минимализма до сложного nail-арта — воплотим любую идею.</p></article>
+      <article class="feat rv up" style="--d:.3s"><div class="ico"><svg><use href="#i-heart"/></svg></div><h3>Уют и забота</h3><p>Чай, кофе, мягкие кресла и внимательный сервис без спешки.</p></article>
+    </div>
+    <div class="stats">
+      <div class="stat rv zoom" style="--d:0s"><b data-count="5200" data-suffix="+">0</b><span>Клиентов</span></div>
+      <div class="stat rv zoom" style="--d:.1s"><b data-count="8">0</b><span>Лет работы</span></div>
+      <div class="stat rv zoom" style="--d:.2s"><b data-count="12">0</b><span>Мастеров</span></div>
+      <div class="stat rv zoom" style="--d:.3s"><b data-count="98" data-suffix="%">0</b><span>Возвращаются</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Services -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="head">
+      <span class="eyebrow rv up">Услуги и цены</span>
+      <h2 class="title rv up" style="--d:.08s">Выберите свой уход</h2>
+      <p class="lead rv up" style="--d:.16s">Прозрачные цены без скрытых доплат. Точная стоимость зависит от длины и сложности дизайна.</p>
+    </div>
+    <div class="cards" id="cards">
+      <article class="card rv up" data-stagger>
+        <div class="ico"><svg><use href="#i-hand"/></svg></div>
+        <h3>Маникюр</h3><p>Классический, аппаратный или комбинированный.</p>
+        <ul><li>Обработка кутикулы</li><li>Покрытие гель-лаком</li><li>Уход за кожей рук</li></ul>
+        <div class="price"><b>от 1 800 ₽</b><small>1,5 часа</small></div>
+        <a href="#booking" class="more" data-service="Маникюр">Записаться <svg><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card rv up" data-stagger>
+        <div class="ico"><svg><use href="#i-foot"/></svg></div>
+        <h3>Педикюр</h3><p>Гладкие пяточки и идеальная форма пальцев.</p>
+        <ul><li>SMART-педикюр</li><li>Покрытие гель-лаком</li><li>Парафин-терапия</li></ul>
+        <div class="price"><b>от 2 800 ₽</b><small>2 часа</small></div>
+        <a href="#booking" class="more" data-service="Педикюр">Записаться <svg><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card rv up" data-stagger>
+        <span class="badge">Хит</span>
+        <div class="ico"><svg><use href="#i-art"/></svg></div>
+        <h3>Дизайн</h3><p>Френч, втирка, кошачий глаз, роспись, стразы.</p>
+        <ul><li>Один акцент — от 100 ₽</li><li>Полный дизайн — от 600 ₽</li><li>Эскиз под ваш образ</li></ul>
+        <div class="price"><b>от 100 ₽</b><small>за ноготь</small></div>
+        <a href="#booking" class="more" data-service="Дизайн ногтей">Записаться <svg><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card rv up" data-stagger>
+        <div class="ico"><svg><use href="#i-gem"/></svg></div>
+        <h3>Наращивание</h3><p>Гелевые или акриловые ногти идеальной формы.</p>
+        <ul><li>Моделирование формы</li><li>Укрепление гелем</li><li>Коррекция через 3–4 нед.</li></ul>
+        <div class="price"><b>от 3 500 ₽</b><small>2,5 часа</small></div>
+        <a href="#booking" class="more" data-service="Наращивание">Записаться <svg><use href="#i-arrow"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Gallery -->
+<section class="gallery" id="gallery">
+  <div class="decor" data-decor="petals"></div>
+  <div class="container" style="position:relative;z-index:2">
+    <div class="head">
+      <span class="eyebrow rv up">Галерея</span>
+      <h2 class="title rv up" style="--d:.08s">Наши работы</h2>
+      <p class="lead rv up" style="--d:.16s">Вдохновляйтесь — и приносите свои референсы.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="tag-note">Иллюстрации-заглушки: замените на фото ваших работ (<code>&lt;img src="…" loading="lazy"&gt;</code>).</p>
+  </div>
+</section>
+
+<!-- 5. Reviews -->
+<section class="reviews" id="reviews">
+  <div class="container">
+    <div class="head">
+      <span class="eyebrow rv up">Отзывы</span>
+      <h2 class="title rv up" style="--d:.08s">Говорят наши клиентки</h2>
+    </div>
+    <div class="slider rv up">
+      <div class="track" id="track" tabindex="0" aria-label="Отзывы клиентов">
+        <article class="review"><div class="stars" aria-label="5 из 5"></div><p>Хожу сюда уже третий год. Гель-лак держится больше месяца, а руки после процедуры просто как шёлк. Атмосфера — отдельный кайф!</p><div class="who"><div class="ava">А</div><div><b>Анастасия К.</b><span>Маникюр + дизайн</span></div></div></article>
+        <article class="review"><div class="stars" aria-label="5 из 5"></div><p>Наращивание сделали за пару часов, форма идеальная и очень естественная. Мастер подробно объяснила, как ухаживать.</p><div class="who"><div class="ava">М</div><div><b>Мария П.</b><span>Наращивание</span></div></div></article>
+        <article class="review"><div class="stars" aria-label="5 из 5"></div><p>Принесла референс со сложным дизайном — получилось даже лучше, чем на картинке. Теперь только к вам!</p><div class="who"><div class="ava">Е</div><div><b>Елена В.</b><span>Дизайн</span></div></div></article>
+        <article class="review"><div class="stars" aria-label="5 из 5"></div><p>Очень чисто, все инструменты вскрывают при мне. Педикюр без боли и с массажем — выходила как на крыльях.</p><div class="who"><div class="ava">О</div><div><b>Ольга Д.</b><span>Педикюр</span></div></div></article>
+        <article class="review"><div class="stars" aria-label="5 из 5"></div><p>Записалась онлайн за минуту, перезвонили сразу. Приятные цены, невероятно стильный интерьер.</p><div class="who"><div class="ava">И</div><div><b>Ирина С.</b><span>Маникюр</span></div></div></article>
+      </div>
+      <div class="sl-ctrl">
+        <button class="arrow" id="prev" aria-label="Предыдущий отзыв"><svg><use href="#i-left"/></svg></button>
+        <div class="dots" id="dots"></div>
+        <button class="arrow" id="next" aria-label="Следующий отзыв"><svg><use href="#i-right"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Booking -->
+<section class="booking" id="booking">
+  <div class="decor" data-decor="sparkles-light"></div>
+  <div class="container book-wrap">
+    <div>
+      <span class="eyebrow rv up">Онлайн-запись</span>
+      <h2 class="title rv up" style="--d:.08s">Запишитесь за минуту</h2>
+      <p class="lead rv up" style="--d:.16s">Оставьте заявку — администратор свяжется с вами в течение 15 минут и подтвердит время.</p>
+      <ul class="perks rv up" style="--d:.24s">
+        <li><svg><use href="#i-clock"/></svg>Работаем ежедневно с 10:00 до 21:00</li>
+        <li><svg><use href="#i-gem"/></svg>Скидка 10% на первое посещение</li>
+        <li><svg><use href="#i-shield"/></svg>Бесплатная переделка в течение 7 дней</li>
+      </ul>
+    </div>
+    <form class="form rv right" id="form" novalidate autocomplete="on">
+      <h3>Ваша заявка</h3>
+      <div class="field"><label for="name">Имя</label><input id="name" name="name" type="text" autocomplete="given-name" placeholder="Анна" required minlength="2" maxlength="40"><div class="msg">Введите имя (минимум 2 буквы)</div></div>
+      <div class="field"><label for="phone">Телефон</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required><div class="msg">Введите номер полностью</div></div>
+      <div class="field"><label for="service">Услуга</label>
+        <select id="service" name="service" required>
+          <option value="">Выберите услугу</option>
+          <option>Маникюр</option><option>Педикюр</option><option>Дизайн ногтей</option><option>Наращивание</option><option>Маникюр + педикюр</option>
+        </select><div class="msg">Выберите услугу</div></div>
+      <div class="field"><label for="datetime">Дата и время</label><input id="datetime" name="datetime" type="datetime-local" required><div class="msg">Выберите дату и время (10:00–21:00)</div></div>
+      <div class="field"><label for="comment">Комментарий</label><textarea id="comment" name="comment" maxlength="400" placeholder="Пожелания, референс, аллергии…"></textarea></div>
+      <button class="btn" type="submit" id="submitBtn"><span class="spinner"></span><span class="lbl">Записаться</span></button>
+      <p class="agree">Нажимая «Записаться», вы соглашаетесь на обработку персональных данных</p>
+    </form>
+  </div>
+</section>
+
+<!-- 7. Contacts -->
+<section class="contacts" id="contacts">
+  <div class="container">
+    <div class="head">
+      <span class="eyebrow rv up">Контакты</span>
+      <h2 class="title rv up" style="--d:.08s">Ждём вас в гости</h2>
+    </div>
+    <div class="contact-wrap">
+      <div class="cinfo">
+        <div class="citem rv left" style="--d:0s"><div class="ico"><svg><use href="#i-pin"/></svg></div><div><b>Адрес</b><span>г. Екатеринбург, ул. Ленина, 25, 2 этаж</span></div></div>
+        <div class="citem rv left" style="--d:.1s"><div class="ico"><svg><use href="#i-phone"/></svg></div><div><b>Телефон</b><span><a href="tel:+79000000000">+7 (900) 000-00-00</a></span></div></div>
+        <div class="citem rv left" style="--d:.2s"><div class="ico"><svg><use href="#i-clock"/></svg></div><div><b>Режим работы</b><span>Ежедневно, 10:00 – 21:00</span></div></div>
+        <div class="citem rv left" style="--d:.3s"><div class="ico"><svg><use href="#i-mail"/></svg></div><div><b>Email</b><span><a href="mailto:hello@nailstudio.ru">hello@nailstudio.ru</a></span></div></div>
+      </div>
+      <div class="map rv right">
+        <svg class="bg" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="400" height="320" fill="#f6e3e6"/>
+          <g fill="#fbeef0"><rect x="10" y="12" width="110" height="80" rx="8"/><rect x="140" y="12" width="90" height="80" rx="8"/><rect x="250" y="12" width="140" height="80" rx="8"/><rect x="10" y="112" width="110" height="90" rx="8"/><rect x="250" y="112" width="140" height="90" rx="8"/><rect x="10" y="222" width="150" height="88" rx="8"/><rect x="180" y="222" width="100" height="88" rx="8"/><rect x="300" y="222" width="90" height="88" rx="8"/></g>
+          <path d="M0 102h400M130 0v320M240 0v320M0 212h400" stroke="#fff" stroke-width="14"/>
+          <path d="M0 102h400M0 212h400" stroke="#ffd9df" stroke-width="2" stroke-dasharray="10 8"/>
+          <circle cx="330" cy="150" r="26" fill="#d6ecd9" opacity=".8"/>
+        </svg>
+        <div class="pin-ring"></div>
+        <svg class="pin" viewBox="0 0 48 60"><path d="M24 58S4 38 4 22a20 20 0 0 1 40 0c0 16-20 36-20 36z" fill="url(#gd)"/><circle cx="24" cy="22" r="8" fill="#fff"/></svg>
+        <div class="map-card"><div><b>Nail Studio</b><br>ул. Ленина, 25</div><a class="btn btn-primary" href="https://yandex.ru/maps/?text=Nail%20Studio%20%D0%95%D0%BA%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B1%D1%83%D1%80%D0%B3" target="_blank" rel="noopener">Открыть на карте</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- 8. Footer -->
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div>
+        <div class="logo"><svg viewBox="0 0 64 64"><path d="M32 6c9 11 14 19 14 28a14 14 0 0 1-28 0C18 25 23 17 32 6z" fill="url(#gd)"/></svg>Nail <span>Studio</span></div>
+        <p style="max-width:320px;font-size:14px">Салон маникюра и педикюра, где красота — это забота о деталях.</p>
+        <div class="soc" style="margin-top:16px">
+          <a href="#" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+          <a href="#" aria-label="Telegram"><svg><use href="#i-tg"/></svg></a>
+          <a href="#" aria-label="ВКонтакте"><svg><use href="#i-vk"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Навигация</h4><ul><li><a href="#about">О салоне</a></li><li><a href="#services">Услуги</a></li><li><a href="#gallery">Работы</a></li><li><a href="#reviews">Отзывы</a></li></ul></div>
+      <div><h4>Связь</h4><ul><li><a href="tel:+79000000000">+7 (900) 000-00-00</a></li><li><a href="mailto:hello@nailstudio.ru">hello@nailstudio.ru</a></li><li><a href="#booking">Онлайн-запись</a></li></ul></div>
+    </div>
+    <p class="copy">© <span id="year">2026</span> Nail Studio. Все права защищены.</p>
+  </div>
+</footer>
+
+<button class="totop" id="totop" aria-label="Наверх"><svg><use href="#i-up"/></svg></button>
+
+<script>
+/* ===================== CONFIG ===================== */
+// ВАЖНО: токен виден всем, кто откроет код страницы. Для боевого сайта
+// лучше отправлять форму на свой маленький сервер/прокси (Cloudflare Worker и т.п.),
+// а токен хранить там. Для старта — подставьте свои значения:
+const TG = {
+  TOKEN:   '9190920747:AAE7w5yoHBODndDF-ccZuqSyI_Cn_OTeJOE',
+  CHAT_ID: '7971298717'
+};
+
+const $  = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ===================== Preloader ===================== */
+const hidePre = () => $('#preloader').classList.add('done');
+addEventListener('load', () => setTimeout(hidePre, 900));
+setTimeout(hidePre, 3500); // страховка
+
+/* ===================== Header / burger / to-top ===================== */
+const header = $('#header'), burger = $('#burger'), menu = $('#menu'), totop = $('#totop');
+function toggleMenu(open){
+  const o = open ?? !menu.classList.contains('open');
+  menu.classList.toggle('open', o); burger.classList.toggle('open', o);
+  burger.setAttribute('aria-expanded', o); document.body.style.overflow = o ? 'hidden' : '';
+}
+burger.addEventListener('click', () => toggleMenu());
+$$('#menu a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
+addEventListener('keydown', e => e.key === 'Escape' && toggleMenu(false));
+addEventListener('resize', () => innerWidth >= 1024 && toggleMenu(false));
+totop.addEventListener('click', () => scrollTo({top:0, behavior:'smooth'}));
+
+/* ===================== Scroll: header + parallax ===================== */
+const parallaxEls = $$('[data-parallax]');
+const decorP = [];
+let ticking = false;
+function onScroll(){
+  const y = scrollY;
+  header.classList.toggle('scrolled', y > 30);
+  totop.classList.toggle('show', y > 700);
+  if(!reduce){
+    parallaxEls.forEach(el => el.style.transform = `translate3d(0,${y * -parseFloat(el.dataset.parallax)}px,0)`);
+    decorP.forEach(o => {
+      const r = o.sec.getBoundingClientRect();
+      if(r.bottom < -100 || r.top > innerHeight + 100) return;
+      o.el.style.translate = `0 ${(-r.top) * o.speed}px`;
+    });
+    const hero = $('.hero');
+    if(y < innerHeight) hero.style.backgroundPosition = `0 ${y*.25}px`;
+  }
+  ticking = false;
+}
+addEventListener('scroll', () => { if(!ticking){ requestAnimationFrame(onScroll); ticking = true; } }, {passive:true});
+
+/* ===================== Decorative sparkles & petals ===================== */
+const SPARK = '<svg viewBox="0 0 24 24"><use href="#i-sparkle"/></svg>';
+const PETAL = c => `<svg viewBox="0 0 30 40"><path d="M15 0C26 12 30 22 15 40 0 22 4 12 15 0z" fill="${c}" opacity=".7"/></svg>`;
+const rnd = (a,b) => a + Math.random()*(b-a);
+function buildDecor(box, kind){
+  const sec = box.closest('section');
+  const n = innerWidth < 768 ? 9 : 16;
+  for(let i=0;i<n;i++){
+    const wrap = document.createElement('div'); wrap.className = 'p';
+    const inner = document.createElement('div');
+    const petal = kind.startsWith('petals') || (kind==='hero' && i%3===0);
+    const s = petal ? rnd(14,26) : rnd(10,26);
+    wrap.style.cssText = `left:${rnd(0,100)}%;top:${petal?-40:rnd(0,100)}px;width:${s}px;height:${s}px`;
+    if(!petal) wrap.style.top = rnd(0,100)+'%';
+    if(petal){
+      inner.className = 'petal'; inner.style.animationDuration = rnd(11,20)+'s'; inner.style.animationDelay = (-rnd(0,18))+'s';
+      inner.innerHTML = PETAL(['#FFB6C1','#f48fa3','#ffd0d8'][i%3]);
+    } else {
+      inner.className = 'sparkle'; inner.style.animationDelay = rnd(0,3)+'s'; inner.style.animationDuration = rnd(2.5,4.5)+'s';
+      inner.style.color = kind.includes('light') ? '#ecd582' : '#D4AF37'; inner.innerHTML = SPARK;
+    }
+    wrap.appendChild(inner); box.appendChild(wrap);
+    if(!reduce) decorP.push({el:wrap, sec, speed: rnd(.03,.12) * (i%2?1:-1)});
+  }
+}
+buildDecor($('#heroDecor'), 'hero');
+$$('[data-decor]').forEach(b => buildDecor(b, b.dataset.decor));
+$$('.decor .p svg').forEach(s => { s.style.width = s.style.height = '100%'; s.style.fill = 'currentColor'; });
+$$('.decor .petal svg').forEach(s => s.style.fill = 'none');
+
+/* ===================== Intersection Observer: reveal + stagger + counters ===================== */
+document.querySelectorAll('#cards [data-stagger]').forEach((c,i) => c.style.setProperty('--d', (i*0.14)+'s'));
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(!e.isIntersecting) return;
+    e.target.classList.add('in'); io.unobserve(e.target);
+    const num = e.target.querySelector('[data-count]'); if(num) countUp(num);
+  });
+}, {threshold:.15, rootMargin:'0px 0px -6% 0px'});
+$$('.rv').forEach(el => io.observe(el));
+
+function countUp(el){
+  const to = +el.dataset.count, suf = el.dataset.suffix || '', dur = 2000, t0 = performance.now();
+  if(reduce){ el.textContent = to.toLocaleString('ru-RU') + suf; return; }
+  const tick = t => {
+    const p = Math.min((t - t0)/dur, 1), eased = 1 - Math.pow(1-p, 4);
+    el.textContent = Math.round(to*eased).toLocaleString('ru-RU') + suf;
+    if(p < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+/* ===================== Gallery (SVG-арты как заглушки) ===================== */
+const works = [
+  {t:'Нежный френч', s:'Маникюр', g:['#fff0f2','#FFB6C1'], big:true},
+  {t:'Бордовый глянец', s:'Дизайн', g:['#8B0000','#c2455a']},
+  {t:'Золотая фольга', s:'Дизайн', g:['#f7e7a4','#D4AF37']},
+  {t:'Пудровый градиент', s:'Наращивание', g:['#F8E4E6','#f48fa3']},
+  {t:'Кошачий глаз', s:'Дизайн', g:['#5a0b17','#d94a63']},
+  {t:'Минимализм', s:'Маникюр', g:['#ffffff','#f4d3d8']},
+  {t:'Стразы и жемчуг', s:'Наращивание', g:['#ffe3e8','#D4AF37']}
+];
+$('#grid').innerHTML = works.map((w,i) => {
+  const [a,b] = w.g;
+  return `<figure class="work rv zoom ${w.big?'big':''}" style="--d:${(i%3)*.1}s" tabindex="0">
+    <div class="art"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="wg${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>
+      <rect width="200" height="200" fill="url(#wg${i})"/>
+      <g fill="#fff" opacity=".35"><circle cx="40" cy="45" r="30"/><circle cx="165" cy="150" r="42"/></g>
+      <g transform="translate(100 108)">
+        ${[-54,-27,0,27,54].map((x,k)=>`<rect x="${x-10}" y="${-34+Math.abs(k-2)*6}" width="20" height="${54-Math.abs(k-2)*6}" rx="10" fill="#fff" opacity=".78"/><ellipse cx="${x-3}" cy="${-22+Math.abs(k-2)*6}" rx="2" ry="7" fill="${b}" opacity=".45"/>`).join('')}
+      </g>
+      <path d="M170 28l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#fff"/>
+    </svg></div>
+    <figcaption class="cap"><b>${w.t}</b><span>${w.s}</span></figcaption></figure>`;
+}).join('');
+$$('#grid .rv').forEach(el => io.observe(el));
+
+/* ===================== Reviews slider (native scroll-snap) ===================== */
+$$('.stars').forEach(s => s.innerHTML = '<svg><use href="#i-star"/></svg>'.repeat(5));
+const track = $('#track'), slides = $$('.review', track), dotsBox = $('#dots');
+slides.forEach((_,i) => { const d = document.createElement('button'); d.className='dot'; d.setAttribute('aria-label','Отзыв '+(i+1)); d.onclick = () => goTo(i); dotsBox.appendChild(d); });
+const dots = $$('.dot');
+let cur = 0, auto;
+function goTo(i){
+  cur = (i + slides.length) % slides.length;
+  const s = slides[cur];
+  track.scrollTo({left: s.offsetLeft - track.offsetLeft - (track.clientWidth - s.clientWidth)/2, behavior: reduce?'auto':'smooth'});
+}
+function syncDots(){
+  const mid = track.scrollLeft + track.clientWidth/2;
+  let best = 0, bd = 1e9;
+  slides.forEach((s,i) => { const d = Math.abs(s.offsetLeft - track.offsetLeft + s.clientWidth/2 - mid); if(d<bd){bd=d;best=i} });
+  cur = best; dots.forEach((d,i) => d.classList.toggle('on', i===best));
+}
+track.addEventListener('scroll', () => requestAnimationFrame(syncDots), {passive:true});
+$('#prev').onclick = () => goTo(cur-1); $('#next').onclick = () => goTo(cur+1);
+track.addEventListener('keydown', e => { if(e.key==='ArrowLeft') goTo(cur-1); if(e.key==='ArrowRight') goTo(cur+1); });
+function startAuto(){ stopAuto(); if(!reduce) auto = setInterval(() => goTo(cur+1), 6000); }
+function stopAuto(){ clearInterval(auto); }
+['pointerdown','mouseenter','focusin'].forEach(ev => track.addEventListener(ev, stopAuto));
+['mouseleave','focusout'].forEach(ev => track.addEventListener(ev, startAuto));
+syncDots(); startAuto();
+
+/* ===================== Form: mask, validation, Telegram ===================== */
+const form = $('#form'), phone = $('#phone'), dt = $('#datetime'), btn = $('#submitBtn');
+
+// предзаполнение услуги из карточки
+$$('[data-service]').forEach(a => a.addEventListener('click', () => { $('#service').value = a.dataset.service; }));
+
+// ограничение даты: от сейчас и дальше
+(function setMin(){
+  const d = new Date(Date.now() + 3600e3); d.setMinutes(0,0,0);
+  const p = n => String(n).padStart(2,'0');
+  dt.min = `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:00`;
+})();
+
+// маска +7 (XXX) XXX-XX-XX
+function fmtPhone(v){
+  let d = v.replace(/\D/g,'');
+  if(d[0]==='8') d = '7'+d.slice(1);
+  if(d[0] !== '7') d = '7'+d;
+  d = d.slice(1,11);
+  let out = '+7';
+  if(d.length) out += ' (' + d.slice(0,3);
+  if(d.length >= 3) out += ')';
+  if(d.length > 3) out += ' ' + d.slice(3,6);
+  if(d.length > 6) out += '-' + d.slice(6,8);
+  if(d.length > 8) out += '-' + d.slice(8,10);
+  return out;
+}
+phone.addEventListener('focus', () => { if(!phone.value) phone.value = '+7 ('; });
+phone.addEventListener('input', e => {
+  if(e.inputType === 'deleteContentBackward' && phone.value.replace(/\D/g,'').length <= 1){ phone.value=''; return; }
+  phone.value = fmtPhone(phone.value);
+});
+phone.addEventListener('blur', () => { if(phone.value.replace(/\D/g,'').length <= 1) phone.value = ''; });
+
+const rules = {
+  name:    v => v.trim().length >= 2 && /^[\p{L}\s'-]+$/u.test(v.trim()),
+  phone:   v => v.replace(/\D/g,'').length === 11,
+  service: v => !!v,
+  datetime:v => { if(!v) return false; const d = new Date(v), h = d.getHours(); return d > new Date() && h >= 10 && (h < 21); }
+};
+function check(id){
+  const el = $('#'+id), ok = rules[id] ? rules[id](el.value) : true;
+  el.closest('.field').classList.toggle('err', !ok); el.setAttribute('aria-invalid', !ok); return ok;
+}
+Object.keys(rules).forEach(id => { const el=$('#'+id); el.addEventListener('blur', () => check(id)); el.addEventListener('input', () => el.closest('.field').classList.contains('err') && check(id)); });
+
+/* Toast */
+function toast(text, type='ok', ms=5000){
+  const t = document.createElement('div'); t.className = 'toast ' + (type==='ok' ? '' : 'error');
+  t.innerHTML = `<svg><use href="#${type==='ok'?'i-check':'i-warn'}"/></svg><div>${text}</div>`;
+  $('#toasts').appendChild(t);
+  setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 400); }, ms);
+}
+
+const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const valid = Object.keys(rules).map(check).every(Boolean);
+  if(!valid){ toast('Проверьте выделенные поля формы', 'err'); $('.field.err input, .field.err select')?.focus(); return; }
+
+  const d = new Date($('#datetime').value);
+  const when = d.toLocaleString('ru-RU', {day:'2-digit', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit'});
+  const text =
+`💅 <b>Новая заявка — Nail Studio</b>
+
+👤 <b>Имя:</b> ${esc($('#name').value.trim())}
+📞 <b>Телефон:</b> ${esc(phone.value)}
+✨ <b>Услуга:</b> ${esc($('#service').value)}
+🗓 <b>Дата и время:</b> ${esc(when)}
+💬 <b>Комментарий:</b> ${esc($('#comment').value.trim() || '—')}`;
+
+  btn.disabled = true; btn.classList.add('loading'); $('.lbl', btn).textContent = 'Отправляем…';
+  try{
+    if(TG.TOKEN.startsWith('YOUR_')) throw new Error('config');
+    const ctrl = new AbortController(); const to = setTimeout(() => ctrl.abort(), 12000);
+    const res = await fetch(`https://api.telegram.org/bot${TG.TOKEN}/sendMessage`, {
+      method:'POST', headers:{'Content-Type':'application/json'}, signal: ctrl.signal,
+      body: JSON.stringify({chat_id: TG.CHAT_ID, text, parse_mode:'HTML'})
+    });
+    clearTimeout(to);
+    const data = await res.json();
+    if(!res.ok || !data.ok) throw new Error(data.description || 'tg');
+    toast('Заявка отправлена! Мы свяжемся с вами в ближайшее время 💖');
+    form.reset(); $$('.field.err').forEach(f => f.classList.remove('err'));
+  }catch(err){
+    console.error('[Telegram]', err);
+    toast(err.message === 'config'
+      ? 'Telegram не настроен: укажите TOKEN и CHAT_ID в script (блок CONFIG).'
+      : 'Не удалось отправить заявку. Позвоните нам: +7 (900) 000-00-00', 'err', 7000);
+  }finally{
+    btn.disabled = false; btn.classList.remove('loading'); $('.lbl', btn).textContent = 'Записаться';
+  }
+});
+
+$('#year').textContent = new Date().getFullYear();
+onScroll();
+</script>
+</body>
+</html>
